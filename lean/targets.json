@@ -24,6 +24,30 @@
           "value": "本题将小压缩首项推广到这族固定三分区的每个较高整数副本阶数，定量给出三项两方割熵抵消低阶贡献后首次出现的非零响应。"
         }
       },
+      "review": {
+        "boundary_cases": "At unit squeezing the precision matrix is the identity and the genuine entropy vanishes. The quotient is evaluated in the punctured right neighborhood. The smallest admissible replica order is four and the smallest first-party size is one. The order-three formula and order-two vanishing concern separate orders.",
+        "correspondence": {
+          "conclusion": "For each allowed pair the limit of genuine tripartite Rényi multi-entropy divided by the square of the distance to unit squeezing equals the displayed negative coefficient. Its nonzero value characterizes the leading quadratic term.",
+          "correspondence": "The target expands the determinant-normalized kernel into quadratic sums, performs the permutation contraction by identifying primed coordinates, and retains the single-replica normalizers from Equation (2.1). The normalized trace is one on the physical family, so the shorter entropy expression in the manuscript is equivalent.",
+          "definitions": "Equations (2.1) through (2.8) and (2.10) specify the Rényi normalization, the two torus shifts and the half-sum subtraction. Equations (2.22) through (2.28) give the Gaussian kernel and continuous contractions. Equations (3.1) and (3.3) fix the real precision matrix and inverse local purity.",
+          "hypotheses": "The replica order and the size of the first party are natural numbers with lower bounds four and one, respectively. The other parties each have one mode. The real squeezing parameter approaches one from above, with these integers fixed.",
+          "reviewer": "site-review-UcZSCaKQC0HtILI7vCHk-vi63_5Xea7maAnL9twbDNY",
+          "scope": "This is the leading-term question identified by the small-squeezing bullet. The explicit higher-order coefficient belongs to the import formulation. Table 1 supplies finitely many order-four examples and Equation (3.10) supplies the order-three law. The neighboring large-squeezing questions have their own limits.",
+          "source_statement": "Camargo and Nishida, arXiv 2609.30754v1, Section 3.2, printed page 10, PDF page 11, Equation (3.10) and the next sentence. That bullet fixes the two one-mode parties and gives the leading small-squeezing term at replica order three. The following sentence identifies the extension to orders four and above."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses finite permutation, determinant, Lebesgue integration, real logarithm and filter definitions. Fixed Trureturing determinant theorems provide background, and the source correspondence rests on the displayed paper equations.",
+        "domains": "The target uses a finite sum of local mode indices for each party, real position coordinates with product Lebesgue measure, cyclic replicas for the two-party cuts, and a product of two cyclic replica sets for the tripartition.",
+        "evidence": {
+          "audit_sha256": "2d1cb594f35b55fb7d2278e9b496304e0cd1baa67c5f8847ebc4337b9556e641",
+          "owner_pull_request": 1,
+          "proposal_sha256": "157fe4e6523383d63ef4b31ee146ecd5885390c0f5964e728d3be2c42301c388"
+        },
+        "nonvacuity": "The pair with replica order four and three total modes is admissible. Every open interval immediately to the right of one contains physical parameter values, and both the determinant normalizers and the coefficient denominator are positive on their stated domains.",
+        "preparer": "site-publication-1165588b6ef65deb54b3567cc69004ca3cc72738",
+        "reviewer": "site-review-UcZSCaKQC0HtILI7vCHk-vi63_5Xea7maAnL9twbDNY",
+        "source_sha256": "12d592639b8fda0ac93465fcfb9d96481dad3955b32ef94488d3fb1a7d87ef35",
+        "target_digest": "dc0694193afff886635cab572f9b2c54e18b4bc4ceb310e058a3354cd17ff8a8"
+      },
       "source": {
         "authors": [
           "Hugo A. Camargo",
@@ -35,7 +59,7 @@
         "revision": "1165588b6ef65deb54b3567cc69004ca3cc72738",
         "sha256": "12d592639b8fda0ac93465fcfb9d96481dad3955b32ef94488d3fb1a7d87ef35"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dc0694193afff886635cab572f9b2c54e18b4bc4ceb310e058a3354cd17ff8a8"
     }
   }
