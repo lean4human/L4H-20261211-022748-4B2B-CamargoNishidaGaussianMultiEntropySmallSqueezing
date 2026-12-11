@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At squeezing one the off-diagonal entry is zero and the diagonal entries are one.",
+      "clause": "precision-matrix",
+      "conclusion": "The matrix entries agree with Equation (3.1), including the factor of two and the total mode count less one in the denominator.",
+      "definitions": "The diagonal is the squeezing parameter. In Equation (3.1), the product of the two square roots is subtracted from the polynomial term.",
+      "dependencies": "The paper supplies the real positive definite precision matrix. The Lean expression uses ordinary real square roots and real arithmetic.",
+      "hypotheses": "The physical parameter is greater than one and the total number of modes is at least three.",
+      "nonvacuity": "Both square roots are real in the specified domain and the denominator is positive.",
+      "quantifiers": "Each real squeezing parameter and each admissible total mode count determines a unique matrix.",
+      "scope_and_credit": "Camargo and Nishida specialize the fully symmetric Gaussian state in Section 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At squeezing one the kernel is the product over modes of scalar real Gaussian factors.",
+      "clause": "density-kernel",
+      "conclusion": "The integral multiplies exactly one kernel per replica, with the two quadratic forms added and negated before division by two.",
+      "definitions": "With real precision the conjugated matrix equals the original matrix. The square root of the determinant of the matrix divided by pi normalizes the two quadratic terms.",
+      "dependencies": "Equation (2.22) with zero imaginary part supplies the kernel and Equation (2.29) supplies its diagonal integration.",
+      "hypotheses": "The precision is real symmetric positive definite on the physical state family of Section 3.1.",
+      "nonvacuity": "Positive definiteness gives a positive determinant and integrable Gaussian factors in the specified finite dimensions.",
+      "quantifiers": "Every pair of real vectors indexed by the modes uses the same kernel at the selected squeezing parameter.",
+      "scope_and_credit": "The kernel is Camargo and Nishida’s normalized pure-state convention in Section 2.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At replica order one every twist is the identity and the same integral gives the single-replica trace.",
+      "clause": "replica-twists",
+      "conclusion": "The first and second axes rotate for the first and second parties, respectively, and the third stays fixed. Each two-block contraction rotates its first block.",
+      "definitions": "Each local mode stays in its party and takes its primed coordinate from that party’s rotated replica. The total space carries product Lebesgue measure.",
+      "dependencies": "Equations (2.3) through (2.8) specify the permutations, and Equations (2.24) through (2.28) explain how to identify the continuous coordinates.",
+      "hypotheses": "The three party blocks have sizes given by the positive first size and two one-mode parties, and the bipartitions merge the indicated parties.",
+      "nonvacuity": "Both indexing sets are finite and nonempty. At order four the tripartite and two-party integrals use sixteen and four replicas, respectively.",
+      "quantifiers": "The tripartition has one replica for every pair of cyclic indices, and each cut has one replica for every single cyclic index.",
+      "scope_and_credit": "These twists use the indexing convention in Camargo and Nishida, with the first axis as the fastest varying coordinate of the original one-dimensional numbering.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single replica defines the trace normalizer. The target evaluates the entropies only at orders with nonzero prefactor denominators.",
+      "clause": "renyi-normalization",
+      "conclusion": "The one-replica trace is one. The normalized logarithm therefore reduces to the displayed logarithm of the contraction with the written entropy prefactor.",
+      "definitions": "The two-party integral is divided by its single-replica trace to the replica-order power. The three-party integral uses the square of the replica order as the exponent of its single-replica trace.",
+      "dependencies": "Equation (2.1) gives the single-replica normalization and the factor for each party count. The Gaussian trace identity justifies the simplification in the manuscript.",
+      "hypotheses": "The density kernel is normalized and the replica order is at least four, so the entropy prefactors are defined.",
+      "nonvacuity": "The Gaussian integrals on the physical state are positive. The normalized logarithms have positive arguments and both factors depending on replica order are nonzero.",
+      "quantifiers": "Both the two-party entropy and the three-party entropy use the same fixed replica order in their respective normalization.",
+      "scope_and_credit": "The replica normalization is the Rényi convention in Section 2.1 of the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and third cut entropies coincide in the chosen family, and both appear with their required multiplicities.",
+      "clause": "genuine-subtraction",
+      "conclusion": "The three cut entropies enter with coefficient minus one half relative to the three-party entropy.",
+      "definitions": "The cut sizes in order are the first size plus one against one, two against the first size, and one plus the first size against one.",
+      "dependencies": "Equation (2.10) specifies each merge and the weight applied to the sum of ordinary Rényi entropies.",
+      "hypotheses": "All three cuts use the same state and replica order, and each cut has the same total number of modes as the tripartition.",
+      "nonvacuity": "With first-party size one all three cuts are valid cuts of a three-mode state, with a two-mode block and a one-mode block.",
+      "quantifiers": "For each allowed replica order and size of the first party there is one tripartition and exactly three named merged cuts.",
+      "scope_and_credit": "Camargo and Nishida use this definition of genuine tripartite Rényi multi-entropy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first included replica order is four and the smallest first-party mode count is one. The value at unit squeezing is the limit point.",
+      "clause": "parameters",
+      "conclusion": "The two natural-number premises and the punctured right-neighborhood filter enforce the assumptions in the frozen manuscript.",
+      "definitions": "The first party has the chosen number of modes and each other party has one. The real squeezing parameter is the reciprocal of the local purity.",
+      "dependencies": "The scale and purity relation come from Equation (3.3), and the party sizes and side of approach come from the small-squeezing bullet.",
+      "hypotheses": "The right approach uses only squeezing strictly greater than one, and the total mode count is the first-party count plus two.",
+      "nonvacuity": "The smallest pair satisfies the bounds, and the real source filter has points arbitrarily close to one from above.",
+      "quantifiers": "Every natural replica order at least four and every positive natural first-party mode count are fixed before the limit is taken.",
+      "scope_and_credit": "The source uses the specified one-mode parties in Equation (3.10) and names the range of higher orders immediately afterward.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At unit squeezing the quotient is singular as written. The order-three specialization of the proposed coefficient agrees algebraically with Equation (3.10), and the frozen target begins at order four.",
+      "clause": "quadratic-right-limit",
+      "conclusion": "The numerator is the negative product of the replica order, the first-party mode count and the total mode count. The denominator is the product of eight, the replica order less one and the square of the first-party mode count plus one.",
+      "definitions": "The numerator uses the genuine entropy already defined by the replica integral and the three half-weighted subtractions.",
+      "dependencies": "The fixed paper provides the order-three comparison and the explicit higher-order gap. The import derivation uses the replica determinant expansion to supply the numerical coefficient.",
+      "hypotheses": "The real parameter approaches one through strictly larger values. The square in the denominator is therefore positive throughout the approach.",
+      "nonvacuity": "For all included integers the coefficient has positive denominator and a strictly negative numerator. It therefore specifies an actual first nonzero quadratic term.",
+      "quantifiers": "The convergence assertion is pointwise for every admissible pair of fixed replica order and first-party mode count.",
+      "scope_and_credit": "The external problem is credited to Camargo and Nishida. The particular higher-order formula is supplied by the import implementation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "157fe4e6523383d63ef4b31ee146ecd5885390c0f5964e728d3be2c42301c388",
+  "repository": "lean4human/L4H-20261211-022748-4B2B-CamargoNishidaGaussianMultiEntropySmallSqueezing",
+  "reviewer_operation": "site-review-UcZSCaKQC0HtILI7vCHk-vi63_5Xea7maAnL9twbDNY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The small-squeezing bullet, its following sentence, and the cited definitions together fix the intended state, replica range, partition family, entropy functional and direction. The clauses anchor every operative part of the right-limit equality to frozen manuscript and Lean substrings. The explicit coefficient is the import formulation of the higher-order leading-term subquestion. The same paper treats large squeezing and fixed-squeezing large-mode asymptotics at different coordinates.",
+  "source_digest": "12d592639b8fda0ac93465fcfb9d96481dad3955b32ef94488d3fb1a7d87ef35",
+  "target_id": "proposition"
+}
