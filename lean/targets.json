@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-022748-4B2B-CamargoNishidaGaussianMultiEntropySmallSqueezing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $W(a)$ have diagonal entries $a$ and off-diagonal entries $e^-(a,N)$ given by Equation (3.1).\n\n$$\ne^-(a,N)=\\frac{(a^2-1)(N-2)-\\sqrt{a^2-1}\\sqrt{(a^2-1)N^2+4(N-1)}}{2a(N-1)}.\n$$\n\nUse the real Gaussian density kernel from Equation (2.22).\n\n$$\n\\rho_a(x,y)=\\det\\bigl(W(a)/\\pi\\bigr)^{1/2}\\exp\\!\\left(-\\frac{x^{\\mathsf T}W(a)x+y^{\\mathsf T}W(a)y}{2}\\right).\n$$\n\nThe tripartite partition function $Z_n^{(3)}$ integrates the product of one kernel per replica on $(\\mathbb{Z}/n\\mathbb{Z})^2$ over all unprimed coordinates. In the kernel for replica $(i,j)$ the primed coordinates of $A,B,C$ come from replicas $(i+1,j),(i,j+1),(i,j)$, respectively. Each bipartite partition function $Z_n^{(2)}$ uses a single cyclic shift on the first block and the identity on the second. In both cases $Z_1^{(q)}=1$ and $S_n^{(q)}=\\log Z_n^{(q)}/\\bigl((1-n)n^{q-2}\\bigr)$. Define the genuine multi-entropy by Equation (2.10).\n\n$$\nG_n(a;m)=S_n^{(3)}(A:B:C)-\\frac12\\left[S_n^{(2)}(AB:C)+S_n^{(2)}(BC:A)+S_n^{(2)}(CA:B)\\right].\n$$\n\nDetermine the leading small-squeezing term for every integer $n\\ge4$ and $m\\ge1$, as suggested by the paragraph following Equation (3.10). In the explicit formulation of this question, prove the right-hand limit\n\n$$\n\\lim_{a\\to1^+}\\frac{G_n(a;m)}{(a-1)^2}\n=-\\frac{nm(m+2)}{8(n-1)(m+1)^2}.\n$$\n\nThe nonzero limit gives the coefficient of the leading quadratic term.",
+          "title": "Small-squeezing genuine multi-entropy at higher replica orders",
+          "value": "This extends the leading small-squeezing law to every higher integer replica order in a fixed tripartition family. Its coefficient describes the first nonzero response after the lower-order contributions from the three bipartite cuts cancel."
+        },
+        "zh": {
+          "statement": "令 $W(a)$ 的对角元为 $a$，非对角元为式 (3.1) 中的 $e^-(a,N)$。\n\n$$\ne^-(a,N)=\\frac{(a^2-1)(N-2)-\\sqrt{a^2-1}\\sqrt{(a^2-1)N^2+4(N-1)}}{2a(N-1)}.\n$$\n\n使用式 (2.22) 的实高斯密度核。\n\n$$\n\\rho_a(x,y)=\\det\\bigl(W(a)/\\pi\\bigr)^{1/2}\\exp\\!\\left(-\\frac{x^{\\mathsf T}W(a)x+y^{\\mathsf T}W(a)y}{2}\\right).\n$$\n\n三方副本配分函数 $Z_n^{(3)}$ 在 $(\\mathbb{Z}/n\\mathbb{Z})^2$ 的每个副本上取一个密度核，相乘后对所有无撇坐标积分。在副本 $(i,j)$ 的密度核中，$A,B,C$ 的带撇坐标分别取自副本 $(i+1,j),(i,j+1),(i,j)$。每个两方配分函数 $Z_n^{(2)}$ 对第一组使用循环移位，对第二组使用恒等置换。两种情形均有 $Z_1^{(q)}=1$，且 $S_n^{(q)}=\\log Z_n^{(q)}/\\bigl((1-n)n^{q-2}\\bigr)$。按式 (2.10) 定义真正多熵。\n\n$$\nG_n(a;m)=S_n^{(3)}(A:B:C)-\\frac12\\left[S_n^{(2)}(AB:C)+S_n^{(2)}(BC:A)+S_n^{(2)}(CA:B)\\right].\n$$\n\n按式 (3.10) 后指出的方向，对每个整数 $n\\ge4$ 和 $m\\ge1$ 求小压缩首项。此处将求系数的问题具体表述为证明下列右极限。\n\n$$\n\\lim_{a\\to1^+}\\frac{G_n(a;m)}{(a-1)^2}\n=-\\frac{nm(m+2)}{8(n-1)(m+1)^2}.\n$$\n\n该极限非零，给出二次首项的系数。",
+          "title": "较高副本阶数下真正多熵的小压缩渐近式",
+          "value": "本题将小压缩首项推广到这族固定三分区的每个较高整数副本阶数，定量给出三项两方割熵抵消低阶贡献后首次出现的非零响应。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hugo A. Camargo",
+          "Mitsuhiro Nishida"
+        ],
+        "locator": "Section 3.2, printed page 10, PDF page 11, the small-squeezing bullet and the sentence immediately after Equation (3.10).\n第 3.2 节印刷第 10 页、PDF 第 11 页，小压缩条目及式 (3.10) 后紧接的一句。",
+        "path": "README.md",
+        "prior_credit": "Camargo and Nishida define the state and entropy, compute the order-three leading term, and identify the higher-order gap. The displayed higher-order coefficient is derived in this submission. The fixed Trureturing dossier records exact replica determinant reductions and subsequent results at order four.\nCamargo 与 Nishida 给出态与熵的定义，算出三阶首项并指出较高阶闭式的困难。本提交推导题面中的较高阶系数。Trureturing 固定档案登记了精确的副本行列式化简及后续四阶结果。",
+        "revision": "1165588b6ef65deb54b3567cc69004ca3cc72738",
+        "sha256": "12d592639b8fda0ac93465fcfb9d96481dad3955b32ef94488d3fb1a7d87ef35"
+      },
+      "state": "preparing",
+      "target_digest": "dc0694193afff886635cab572f9b2c54e18b4bc4ceb310e058a3354cd17ff8a8"
+    }
+  }
 }
