@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $W(a)$ have diagonal entries $a$ and off-diagonal entries $e^-(a,N)$ given by Equation (3.1).\n\n$$\ne^-(a,N)=\\frac{(a^2-1)(N-2)-\\sqrt{a^2-1}\\sqrt{(a^2-1)N^2+4(N-1)}}{2a(N-1)}.\n$$",
+      "id": "precision-matrix",
+      "lean_fragment": "  let offDiagonal (a : ℝ) (N : ℕ) : ℝ :=\n    ((a ^ 2 - 1) * ((N : ℝ) - 2) -\n      Real.sqrt (a ^ 2 - 1) *\n        Real.sqrt ((a ^ 2 - 1) * (N : ℝ) ^ 2 + 4 * ((N : ℝ) - 1))) /\n      (2 * a * ((N : ℝ) - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the real Gaussian density kernel from Equation (2.22).\n\n$$\n\\rho_a(x,y)=\\det\\bigl(W(a)/\\pi\\bigr)^{1/2}\\exp\\!\\left(-\\frac{x^{\\mathsf T}W(a)x+y^{\\mathsf T}W(a)y}{2}\\right).\n$$",
+      "id": "density-kernel",
+      "lean_fragment": "    let precision : Matrix (Mode sizes) (Mode sizes) ℝ :=\n      fun i j => if i = j then a else offDiagonal a sizes.sum\n    let quadratic (q : Mode sizes → ℝ) : ℝ :=\n      Finset.univ.sum fun i : Mode sizes =>\n        q i * (Finset.univ.sum fun j : Mode sizes => precision i j * q j)\n    let normalizer := Real.sqrt (Matrix.det (Real.pi⁻¹ • precision))\n    MeasureTheory.integral MeasureTheory.volume fun (x : Replica → Mode sizes → ℝ) =>\n      Finset.univ.prod fun r : Replica =>\n        normalizer *\n          Real.exp (-(quadratic (x r) +\n            quadratic (fun p => x (twist p.1 r) p)) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tripartite partition function $Z_n^{(3)}$ integrates the product of one kernel per replica on $(\\mathbb{Z}/n\\mathbb{Z})^2$ over all unprimed coordinates. In the kernel for replica $(i,j)$ the primed coordinates of $A,B,C$ come from replicas $(i+1,j),(i,j+1),(i,j)$, respectively. Each bipartite partition function $Z_n^{(2)}$ uses a single cyclic shift on the first block and the identity on the second. In both cases $Z_1^{(q)}=1$ and $S_n^{(q)}=\\log Z_n^{(q)}/\\bigl((1-n)n^{q-2}\\bigr)$. Define the genuine multi-entropy by Equation (2.10).",
+      "id": "replica-twists",
+      "lean_fragment": "    MeasureTheory.integral MeasureTheory.volume fun (x : Replica → Mode sizes → ℝ) =>\n      Finset.univ.prod fun r : Replica =>\n        normalizer *\n          Real.exp (-(quadratic (x r) +\n            quadratic (fun p => x (twist p.1 r) p)) / 2)\n  let tripartition (n m : ℕ) (a : ℝ) : ℝ :=\n    partition [m, 1, 1] (fun k =>\n      if k = 0 then Equiv.prodCongr (finRotate n) (Equiv.refl (Fin n))\n      else if k = 1 then Equiv.prodCongr (Equiv.refl (Fin n)) (finRotate n)\n      else Equiv.refl (Fin n × Fin n)) a\n  let bipartition (n left right : ℕ) (a : ℝ) : ℝ :=\n    partition [left, right] (fun k =>\n      if k = 0 then finRotate n else Equiv.refl (Fin n)) a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tripartite partition function $Z_n^{(3)}$ integrates the product of one kernel per replica on $(\\mathbb{Z}/n\\mathbb{Z})^2$ over all unprimed coordinates. In the kernel for replica $(i,j)$ the primed coordinates of $A,B,C$ come from replicas $(i+1,j),(i,j+1),(i,j)$, respectively. Each bipartite partition function $Z_n^{(2)}$ uses a single cyclic shift on the first block and the identity on the second. In both cases $Z_1^{(q)}=1$ and $S_n^{(q)}=\\log Z_n^{(q)}/\\bigl((1-n)n^{q-2}\\bigr)$. Define the genuine multi-entropy by Equation (2.10).",
+      "id": "renyi-normalization",
+      "lean_fragment": "  let cutEntropy (n left right : ℕ) (a : ℝ) : ℝ :=\n    (1 / (1 - (n : ℝ))) *\n      Real.log (bipartition n left right a / (bipartition 1 left right a) ^ n)\n  let genuine (n m : ℕ) (a : ℝ) : ℝ :=\n    (1 / (1 - (n : ℝ))) * (1 / (n : ℝ)) *\n      Real.log (tripartition n m a / (tripartition 1 m a) ^ (n ^ 2)) -",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nG_n(a;m)=S_n^{(3)}(A:B:C)-\\frac12\\left[S_n^{(2)}(AB:C)+S_n^{(2)}(BC:A)+S_n^{(2)}(CA:B)\\right].\n$$",
+      "id": "genuine-subtraction",
+      "lean_fragment": "  let genuine (n m : ℕ) (a : ℝ) : ℝ :=\n    (1 / (1 - (n : ℝ))) * (1 / (n : ℝ)) *\n      Real.log (tripartition n m a / (tripartition 1 m a) ^ (n ^ 2)) -\n      (1 / 2) * (cutEntropy n (m + 1) 1 a + cutEntropy n 2 m a +\n        cutEntropy n (1 + m) 1 a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "## Definitions and assumptions\n\nFix natural numbers $n\\ge 4$ and $m\\ge 1$. Consider the fully symmetric pure bosonic Gaussian state from Section 3.1 with $(N_A,N_B,N_C)=(m,1,1)$ and $N=m+2$. The real squeezing parameter $a$, the inverse of the local purity, approaches one through $a>1$.",
+      "id": "parameters",
+      "lean_fragment": "  ∀ (n m : ℕ), 4 ≤ n → 1 ≤ m →\n    Filter.Tendsto (fun a : ℝ => genuine n m a / (a - 1) ^ 2)\n      (nhdsWithin (1 : ℝ) (Set.Ioi 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the leading small-squeezing term for every integer $n\\ge4$ and $m\\ge1$, as suggested by the paragraph following Equation (3.10). In the explicit formulation of this question, prove the right-hand limit\n\n$$\n\\lim_{a\\to1^+}\\frac{G_n(a;m)}{(a-1)^2}\n=-\\frac{nm(m+2)}{8(n-1)(m+1)^2}.\n$$\n\nThe nonzero limit gives the coefficient of the leading quadratic term.",
+      "id": "quadratic-right-limit",
+      "lean_fragment": "  ∀ (n m : ℕ), 4 ≤ n → 1 ≤ m →\n    Filter.Tendsto (fun a : ℝ => genuine n m a / (a - 1) ^ 2)\n      (nhdsWithin (1 : ℝ) (Set.Ioi 1))\n      (nhds (-(n : ℝ) * (m : ℝ) * ((m : ℝ) + 2) /\n        (8 * ((n : ℝ) - 1) * ((m : ℝ) + 1) ^ 2)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1165588b6ef65deb54b3567cc69004ca3cc72738",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the replica contractions and asks for the negative quadratic coefficient for every replica order at least four and every positive size of the first party, with the two other parties holding one mode each.",
+      "credit": "Hugo A. Camargo and Mitsuhiro Nishida defined the state and entropy used here, computed the order three coefficient, and identified the higher order question. The import implementation derived the displayed higher order coefficient from the replica determinant. The Trureturing dossier records the determinant reduction and subsequent results at order four.",
+      "motivation": "The first nonzero term near the product state quantifies how genuine tripartite correlations emerge as squeezing is increased. The paper singles out the difficulty of obtaining the corresponding expression at higher replica orders.",
+      "statement": "Let $W(a)$ have diagonal entries $a$ and off-diagonal entries $e^-(a,N)$ given by Equation (3.1).\n\n$$\ne^-(a,N)=\\frac{(a^2-1)(N-2)-\\sqrt{a^2-1}\\sqrt{(a^2-1)N^2+4(N-1)}}{2a(N-1)}.\n$$\n\nUse the real Gaussian density kernel from Equation (2.22).\n\n$$\n\\rho_a(x,y)=\\det\\bigl(W(a)/\\pi\\bigr)^{1/2}\\exp\\!\\left(-\\frac{x^{\\mathsf T}W(a)x+y^{\\mathsf T}W(a)y}{2}\\right).\n$$\n\nThe tripartite partition function $Z_n^{(3)}$ integrates the product of one kernel per replica on $(\\mathbb{Z}/n\\mathbb{Z})^2$ over all unprimed coordinates. In the kernel for replica $(i,j)$ the primed coordinates of $A,B,C$ come from replicas $(i+1,j),(i,j+1),(i,j)$, respectively. Each bipartite partition function $Z_n^{(2)}$ uses a single cyclic shift on the first block and the identity on the second. In both cases $Z_1^{(q)}=1$ and $S_n^{(q)}=\\log Z_n^{(q)}/\\bigl((1-n)n^{q-2}\\bigr)$. Define the genuine multi-entropy by Equation (2.10).\n\n$$\nG_n(a;m)=S_n^{(3)}(A:B:C)-\\frac12\\left[S_n^{(2)}(AB:C)+S_n^{(2)}(BC:A)+S_n^{(2)}(CA:B)\\right].\n$$\n\nDetermine the leading small-squeezing term for every integer $n\\ge4$ and $m\\ge1$, as suggested by the paragraph following Equation (3.10). In the explicit formulation of this question, prove the right-hand limit\n\n$$\n\\lim_{a\\to1^+}\\frac{G_n(a;m)}{(a-1)^2}\n=-\\frac{nm(m+2)}{8(n-1)(m+1)^2}.\n$$\n\nThe nonzero limit gives the coefficient of the leading quadratic term.",
+      "title": "Small-squeezing genuine multi-entropy at higher replica orders"
+    },
+    "zh": {
+      "contribution": "目标固定副本缩并，要求在另两方各有一个模时，对每个至少为四的副本阶数和第一方的每个正模数，确定小压缩展开中的负二次系数。",
+      "credit": "Hugo A. Camargo 与 Mitsuhiro Nishida 给出所用的态与熵的定义，算出三阶系数并指出较高阶问题。导入实现从副本行列式推导出题面列出的较高阶系数。Trureturing 档案登记了行列式化简及后续的四阶结果。",
+      "motivation": "乘积态附近的首个非零项刻画压缩增强时真正三方关联如何出现。原论文指出，较高副本阶数下相应闭式难以求出。",
+      "statement": "令 $W(a)$ 的对角元为 $a$，非对角元为式 (3.1) 中的 $e^-(a,N)$。\n\n$$\ne^-(a,N)=\\frac{(a^2-1)(N-2)-\\sqrt{a^2-1}\\sqrt{(a^2-1)N^2+4(N-1)}}{2a(N-1)}.\n$$\n\n使用式 (2.22) 的实高斯密度核。\n\n$$\n\\rho_a(x,y)=\\det\\bigl(W(a)/\\pi\\bigr)^{1/2}\\exp\\!\\left(-\\frac{x^{\\mathsf T}W(a)x+y^{\\mathsf T}W(a)y}{2}\\right).\n$$\n\n三方副本配分函数 $Z_n^{(3)}$ 在 $(\\mathbb{Z}/n\\mathbb{Z})^2$ 的每个副本上取一个密度核，相乘后对所有无撇坐标积分。在副本 $(i,j)$ 的密度核中，$A,B,C$ 的带撇坐标分别取自副本 $(i+1,j),(i,j+1),(i,j)$。每个两方配分函数 $Z_n^{(2)}$ 对第一组使用循环移位，对第二组使用恒等置换。两种情形均有 $Z_1^{(q)}=1$，且 $S_n^{(q)}=\\log Z_n^{(q)}/\\bigl((1-n)n^{q-2}\\bigr)$。按式 (2.10) 定义真正多熵。\n\n$$\nG_n(a;m)=S_n^{(3)}(A:B:C)-\\frac12\\left[S_n^{(2)}(AB:C)+S_n^{(2)}(BC:A)+S_n^{(2)}(CA:B)\\right].\n$$\n\n按式 (3.10) 后指出的方向，对每个整数 $n\\ge4$ 和 $m\\ge1$ 求小压缩首项。此处将求系数的问题具体表述为证明下列右极限。\n\n$$\n\\lim_{a\\to1^+}\\frac{G_n(a;m)}{(a-1)^2}\n=-\\frac{nm(m+2)}{8(n-1)(m+1)^2}.\n$$\n\n该极限非零，给出二次首项的系数。",
+      "title": "较高副本阶数下真正多熵的小压缩渐近式"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-022748-4B2B-CamargoNishidaGaussianMultiEntropySmallSqueezing",
+  "review_scope": {
+    "boundary_cases": "At unit squeezing the precision matrix is the identity and the genuine entropy vanishes. The quotient is evaluated in the punctured right neighborhood. The smallest admissible replica order is four and the smallest first-party size is one. The order-three formula and order-two vanishing concern separate orders.",
+    "correspondence": {
+      "conclusion": "For each allowed pair the limit of genuine tripartite Rényi multi-entropy divided by the square of the distance to unit squeezing equals the displayed negative coefficient. Its nonzero value characterizes the leading quadratic term.",
+      "correspondence": "The target expands the determinant-normalized kernel into quadratic sums, performs the permutation contraction by identifying primed coordinates, and retains the single-replica normalizers from Equation (2.1). The normalized trace is one on the physical family, so the shorter entropy expression in the manuscript is equivalent.",
+      "definitions": "Equations (2.1) through (2.8) and (2.10) specify the Rényi normalization, the two torus shifts and the half-sum subtraction. Equations (2.22) through (2.28) give the Gaussian kernel and continuous contractions. Equations (3.1) and (3.3) fix the real precision matrix and inverse local purity.",
+      "hypotheses": "The replica order and the size of the first party are natural numbers with lower bounds four and one, respectively. The other parties each have one mode. The real squeezing parameter approaches one from above, with these integers fixed.",
+      "reviewer": "site-review-UcZSCaKQC0HtILI7vCHk-vi63_5Xea7maAnL9twbDNY",
+      "scope": "This is the leading-term question identified by the small-squeezing bullet. The explicit higher-order coefficient belongs to the import formulation. Table 1 supplies finitely many order-four examples and Equation (3.10) supplies the order-three law. The neighboring large-squeezing questions have their own limits.",
+      "source_statement": "Camargo and Nishida, arXiv 2609.30754v1, Section 3.2, printed page 10, PDF page 11, Equation (3.10) and the next sentence. That bullet fixes the two one-mode parties and gives the leading small-squeezing term at replica order three. The following sentence identifies the extension to orders four and above."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses finite permutation, determinant, Lebesgue integration, real logarithm and filter definitions. Fixed Trureturing determinant theorems provide background, and the source correspondence rests on the displayed paper equations.",
+    "domains": "The target uses a finite sum of local mode indices for each party, real position coordinates with product Lebesgue measure, cyclic replicas for the two-party cuts, and a product of two cyclic replica sets for the tripartition.",
+    "nonvacuity": "The pair with replica order four and three total modes is admissible. Every open interval immediately to the right of one contains physical parameter values, and both the determinant normalizers and the coefficient denominator are positive on their stated domains.",
+    "preparer": "site-publication-1165588b6ef65deb54b3567cc69004ca3cc72738",
+    "reviewer": "site-review-UcZSCaKQC0HtILI7vCHk-vi63_5Xea7maAnL9twbDNY",
+    "source_sha256": "12d592639b8fda0ac93465fcfb9d96481dad3955b32ef94488d3fb1a7d87ef35",
+    "target_digest": "dc0694193afff886635cab572f9b2c54e18b4bc4ceb310e058a3354cd17ff8a8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hugo A. Camargo",
+      "Mitsuhiro Nishida"
+    ],
+    "locator": "Section 3.2, printed page 10, PDF page 11, the small-squeezing bullet and the sentence immediately after Equation (3.10).\n第 3.2 节印刷第 10 页、PDF 第 11 页，小压缩条目及式 (3.10) 后紧接的一句。",
+    "path": "README.md",
+    "prior_credit": "Camargo and Nishida define the state and entropy, compute the order-three leading term, and identify the higher-order gap. The displayed higher-order coefficient is derived in this submission. The fixed Trureturing dossier records exact replica determinant reductions and subsequent results at order four.\nCamargo 与 Nishida 给出态与熵的定义，算出三阶首项并指出较高阶闭式的困难。本提交推导题面中的较高阶系数。Trureturing 固定档案登记了精确的副本行列式化简及后续四阶结果。",
+    "revision": "1165588b6ef65deb54b3567cc69004ca3cc72738",
+    "sha256": "12d592639b8fda0ac93465fcfb9d96481dad3955b32ef94488d3fb1a7d87ef35"
+  },
+  "source_digest": "12d592639b8fda0ac93465fcfb9d96481dad3955b32ef94488d3fb1a7d87ef35",
+  "sources": {
+    "README.md": {
+      "sha256": "12d592639b8fda0ac93465fcfb9d96481dad3955b32ef94488d3fb1a7d87ef35"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let offDiagonal (a : ℝ) (N : ℕ) : ℝ :=\n    ((a ^ 2 - 1) * ((N : ℝ) - 2) -\n      Real.sqrt (a ^ 2 - 1) *\n        Real.sqrt ((a ^ 2 - 1) * (N : ℝ) ^ 2 + 4 * ((N : ℝ) - 1))) /\n      (2 * a * ((N : ℝ) - 1))\n  let Mode (sizes : List ℕ) : Type :=\n    Σ party : Fin sizes.length, Fin (sizes.get party)\n  let partition {Replica : Type} [Fintype Replica] (sizes : List ℕ)\n      (twist : Fin sizes.length → Equiv.Perm Replica) (a : ℝ) : ℝ :=\n    let precision : Matrix (Mode sizes) (Mode sizes) ℝ :=\n      fun i j => if i = j then a else offDiagonal a sizes.sum\n    let quadratic (q : Mode sizes → ℝ) : ℝ :=\n      Finset.univ.sum fun i : Mode sizes =>\n        q i * (Finset.univ.sum fun j : Mode sizes => precision i j * q j)\n    let normalizer := Real.sqrt (Matrix.det (Real.pi⁻¹ • precision))\n    MeasureTheory.integral MeasureTheory.volume fun (x : Replica → Mode sizes → ℝ) =>\n      Finset.univ.prod fun r : Replica =>\n        normalizer *\n          Real.exp (-(quadratic (x r) +\n            quadratic (fun p => x (twist p.1 r) p)) / 2)\n  let tripartition (n m : ℕ) (a : ℝ) : ℝ :=\n    partition [m, 1, 1] (fun k =>\n      if k = 0 then Equiv.prodCongr (finRotate n) (Equiv.refl (Fin n))\n      else if k = 1 then Equiv.prodCongr (Equiv.refl (Fin n)) (finRotate n)\n      else Equiv.refl (Fin n × Fin n)) a\n  let bipartition (n left right : ℕ) (a : ℝ) : ℝ :=\n    partition [left, right] (fun k =>\n      if k = 0 then finRotate n else Equiv.refl (Fin n)) a\n  let cutEntropy (n left right : ℕ) (a : ℝ) : ℝ :=\n    (1 / (1 - (n : ℝ))) *\n      Real.log (bipartition n left right a / (bipartition 1 left right a) ^ n)\n  let genuine (n m : ℕ) (a : ℝ) : ℝ :=\n    (1 / (1 - (n : ℝ))) * (1 / (n : ℝ)) *\n      Real.log (tripartition n m a / (tripartition 1 m a) ^ (n ^ 2)) -\n      (1 / 2) * (cutEntropy n (m + 1) 1 a + cutEntropy n 2 m a +\n        cutEntropy n (1 + m) 1 a)\n  ∀ (n m : ℕ), 4 ≤ n → 1 ≤ m →\n    Filter.Tendsto (fun a : ℝ => genuine n m a / (a - 1) ^ 2)\n      (nhdsWithin (1 : ℝ) (Set.Ioi 1))\n      (nhds (-(n : ℝ) * (m : ℝ) * ((m : ℝ) + 2) /\n        (8 * ((n : ℝ) - 1) * ((m : ℝ) + 1) ^ 2)))\n",
+    "state": "preparing",
+    "target_digest": "dc0694193afff886635cab572f9b2c54e18b4bc4ceb310e058a3354cd17ff8a8"
+  },
+  "target_id": "proposition"
+}
